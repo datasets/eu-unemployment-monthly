@@ -4,7 +4,9 @@
 unemployment.csv: one row per country (or EU / euro area total) and month, with the unemployment
 rate for all ages and for under-25s and Eurostat's flags. eu-selected.csv: the EU-27 and four
 countries from 2000 (the chart's input). Stops if the header changes, an area or flag is unknown,
-or a rate is outside 0-100.
+a series or key is unexpected or repeated, a rate is outside
+0-100, or the EU-27 has no data in the last four months. The United Kingdom, the United States
+and Japan are left out: Eurostat's reuse permission does not cover them.
 """
 import csv, pathlib
 
@@ -18,9 +20,12 @@ AREAS = {
     "HR": "Croatia", "HU": "Hungary", "IE": "Ireland", "IT": "Italy", "LT": "Lithuania", "LU": "Luxembourg",
     "LV": "Latvia", "MT": "Malta", "NL": "Netherlands", "PL": "Poland", "PT": "Portugal", "RO": "Romania",
     "SE": "Sweden", "SI": "Slovenia", "SK": "Slovakia",
-    "IS": "Iceland", "NO": "Norway", "CH": "Switzerland", "UK": "United Kingdom", "BA": "Bosnia and Herzegovina",
-    "MK": "North Macedonia", "TR": "Türkiye", "US": "United States", "JP": "Japan",
+    "IS": "Iceland", "NO": "Norway", "CH": "Switzerland", "BA": "Bosnia and Herzegovina",
+    "MK": "North Macedonia", "TR": "Türkiye",
 }
+# Eurostat's reuse permission covers EU, EFTA and candidate countries only; its notice says to
+# remove other countries' data (here the United Kingdom, the United States and Japan) before reuse.
+EXCLUDED = {"UK", "US", "JP"}
 FLAGS = {"", "p", "b", "d", "u", "e", "bp", "bd", "pd", "c"}
 COLS = {"TOTAL": "rate", "Y_LT25": "rate_under_25"}
 
@@ -30,6 +35,12 @@ with open(ROOT / "archive" / "une_rt_m.csv", newline="", encoding="utf-8") as f:
         raise SystemExit(f"build: header changed: {r.fieldnames}")
     v = {}
     for x in r:
+        if x["geo"] in EXCLUDED:
+            continue
+        if (x["freq"], x["s_adj"], x["unit"], x["sex"]) != ("M", "SA", "PC_ACT", "T") or x["age"] not in COLS:
+            raise SystemExit(f"build: unexpected series: {x}")
+        if x["CONF_STATUS"]:
+            raise SystemExit(f"build: confidential value: {x}")
         if x["geo"] not in AREAS:
             raise SystemExit(f"build: unknown area {x['geo']}")
         if x["OBS_FLAG"] not in FLAGS:
@@ -39,7 +50,10 @@ with open(ROOT / "archive" / "une_rt_m.csv", newline="", encoding="utf-8") as f:
         val = float(x["OBS_VALUE"])
         if not 0 <= val <= 100:
             raise SystemExit(f"build: rate out of range: {x}")
-        v[(x["geo"], x["TIME_PERIOD"], x["age"])] = (x["OBS_VALUE"], x["OBS_FLAG"])
+        key = (x["geo"], x["TIME_PERIOD"], x["age"])
+        if key in v:
+            raise SystemExit(f"build: duplicate {key}")
+        v[key] = (x["OBS_VALUE"], x["OBS_FLAG"])
 
 rows = []
 for geo, name in AREAS.items():
@@ -47,8 +61,10 @@ for geo, name in AREAS.items():
         t = v.get((geo, d, "TOTAL"), ("", ""))
         y = v.get((geo, d, "Y_LT25"), ("", ""))
         rows.append([d, geo, name, t[0], y[0], t[1], y[1]])
-if not any(x[0] >= "2026" and x[1] == "EU27_2020" for x in rows):
-    raise SystemExit("build: no recent EU-27 data")
+import datetime  # noqa: E402
+cutoff = (datetime.date.today() - datetime.timedelta(days=120)).strftime("%Y-%m")
+if not any(x[0] >= cutoff and x[1] == "EU27_2020" for x in rows):
+    raise SystemExit(f"build: no EU-27 data since {cutoff}")
 
 
 def write(path, out):

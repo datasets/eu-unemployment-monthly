@@ -1,11 +1,11 @@
 # Re-downloads the Eurostat monthly unemployment table (une_rt_m; released early each month)
-# and rebuilds data/. Runs on the 4th and 18th of every month (UTC). When the data changed it passes the data gate
+# and rebuilds data/. Runs on the 9th and 23rd of every month (UTC). When the data changed it passes the data gate
 # (datasets/datapressr) and is committed to main; an issue flags the quoted figures for an agent. The
 # build fails, and nothing is pushed, if the columns change or an area or flag is unknown.
 name: update
 on:
   schedule:
-    - cron: "29 7 4,18 * *"
+    - cron: "29 7 9,23 * *"
   workflow_dispatch:
 permissions:
   contents: write

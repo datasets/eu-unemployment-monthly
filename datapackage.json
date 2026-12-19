@@ -1,7 +1,7 @@
 {
   "name": "eu-unemployment-monthly",
   "title": "Monthly unemployment rate by European country, total and under-25s, since 1983 (Eurostat)",
-  "description": "Finland now has the EU's highest unemployment rate, 10.6% in October 2026, above Spain's 10.3%. Greece's has fallen from 28% in July 2013 to under 8%, and the EU's stands at 6.2%, close to its low of 5.8% in October 2024. Eurostat's monthly seasonally adjusted unemployment rates, for all ages and for under-25s, for the 27 EU countries, the EU and euro area, six other European countries, the US and Japan; series start between 1983 and 2000.",
+  "description": "Finland now has the EU's highest unemployment rate, 10.6% in October 2026, above Spain's 10.3%. Greece's has fallen from 28% in July 2013 to under 8%, and the EU's stands at 6.2%, close to its low of 5.8% in October 2024. Eurostat's monthly seasonally adjusted unemployment rates, for all ages and for under-25s, for the 27 EU countries, the EU and euro area, Iceland, Norway, Switzerland, Bosnia and Herzegovina, North Macedonia and Türkiye; series start between 1983 and 2021.",
   "keywords": [
     "eu unemployment rate",
     "unemployment by country europe",
@@ -14,7 +14,7 @@
   "licenses": [
     {
       "name": "CC-BY-4.0",
-      "title": "Creative Commons Attribution 4.0 (Eurostat reuse policy, Commission Decision 2011/833/EU). Credit: Eurostat, une_rt_m. Reshaped by DataHub; Eurostat is not responsible for these changes.",
+      "title": "Creative Commons Attribution 4.0 (Eurostat reuse policy, Commission Decision 2011/833/EU), which covers EU, EFTA and candidate countries; Eurostat's UK, US and Japan series are left out for that reason. Credit: Eurostat, une_rt_m. Reshaped by DataHub; Eurostat is not responsible for these changes.",
       "path": "https://ec.europa.eu/eurostat/web/main/help/copyright-notice"
     }
   ],
@@ -34,7 +34,7 @@
         "date",
         "area_code"
       ],
-      "minRows": 14500,
+      "minRows": 13000,
       "maxKeyLoss": 0.01,
       "dateField": "date",
       "resources": {
@@ -71,7 +71,7 @@
           {
             "name": "area_code",
             "type": "string",
-            "description": "Eurostat area code: ISO 3166-1 alpha-2 (EL for Greece, UK for the United Kingdom); EU27_2020 and EA21 for the EU and euro area totals."
+            "description": "Eurostat area code: ISO 3166-1 alpha-2 (EL for Greece); EU27_2020 and EA21 for the EU and euro area totals."
           },
           {
             "name": "area",
@@ -130,7 +130,7 @@
           {
             "name": "area_code",
             "type": "string",
-            "description": "Eurostat area code: ISO 3166-1 alpha-2 (EL for Greece, UK for the United Kingdom); EU27_2020 and EA21 for the EU and euro area totals."
+            "description": "Eurostat area code: ISO 3166-1 alpha-2 (EL for Greece); EU27_2020 and EA21 for the EU and euro area totals."
           },
           {
             "name": "area",
@@ -172,7 +172,7 @@
   "views": [
     {
       "name": "selected",
-      "title": "Finland now has the EU's highest unemployment rate; Greece's fell from 28% in 2013 to under 8%",
+      "title": "Finland had the EU's highest unemployment rate in October 2026; Greece's fell from 28% in 2013 to under 8%",
       "description": "Unemployment rate, % of the labour force aged 15-74, seasonally adjusted, monthly since 2000.",
       "resources": [
         "eu-selected"
