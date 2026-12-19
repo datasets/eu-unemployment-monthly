@@ -1,0 +1,13 @@
+{
+  "retrieved": "2026-12-20",
+  "userAgent": "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)",
+  "dataset": "une_rt_m",
+  "files": [
+    {
+      "name": "une_rt_m.csv",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/une_rt_m/M.SA.TOTAL+Y_LT25.PC_ACT.T./?format=SDMX-CSV&compressed=false",
+      "bytes": 2312943,
+      "sha256": "26ff2117248eb459c0097be6bae0172e67118e87f413298c434c5163cbfa9b86"
+    }
+  ]
+}

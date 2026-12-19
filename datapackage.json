@@ -1,0 +1,272 @@
+{
+  "name": "eu-unemployment-monthly",
+  "title": "Monthly unemployment rate by European country, total and under-25s, since 1983 (Eurostat)",
+  "description": "Finland now has the EU's highest unemployment rate, 10.6% in October 2026, above Spain's 10.3%. Greece's has fallen from 28% in July 2013 to under 8%, and the EU's stands at 6.2%, close to its low of 5.8% in October 2024. Eurostat's monthly seasonally adjusted unemployment rates, for all ages and for under-25s, for the 27 EU countries, the EU and euro area, six other European countries, the US and Japan; series start between 1983 and 2000.",
+  "keywords": [
+    "eu unemployment rate",
+    "unemployment by country europe",
+    "youth unemployment europe",
+    "eurostat unemployment monthly",
+    "finland unemployment",
+    "spain unemployment",
+    "euro area unemployment"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 (Eurostat reuse policy, Commission Decision 2011/833/EU). Credit: Eurostat, une_rt_m. Reshaped by DataHub; Eurostat is not responsible for these changes.",
+      "path": "https://ec.europa.eu/eurostat/web/main/help/copyright-notice"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Eurostat, Unemployment by sex and age - monthly data (une_rt_m), seasonally adjusted, % of population in the labour force",
+      "path": "https://ec.europa.eu/eurostat/databrowser/view/une_rt_m/default/table"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 75,
+    "gate": {
+      "key": [
+        "date",
+        "area_code"
+      ],
+      "minRows": 14500,
+      "maxKeyLoss": 0.01,
+      "dateField": "date",
+      "resources": {
+        "data/eu-selected.csv": {
+          "key": [
+            "date",
+            "area_code"
+          ],
+          "minRows": 1600
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/eu-selected.csv",
+      "name": "eu-selected",
+      "title": "Unemployment in the EU, Spain, Greece, Finland and Germany since 2000",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "date",
+          "area_code"
+        ],
+        "fields": [
+          {
+            "name": "date",
+            "type": "yearmonth",
+            "description": "Month (YYYY-MM)."
+          },
+          {
+            "name": "area_code",
+            "type": "string",
+            "description": "Eurostat area code: ISO 3166-1 alpha-2 (EL for Greece, UK for the United Kingdom); EU27_2020 and EA21 for the EU and euro area totals."
+          },
+          {
+            "name": "area",
+            "type": "string",
+            "description": "Country, or the EU-27 or euro area (21 countries) total."
+          },
+          {
+            "name": "rate",
+            "type": "number",
+            "description": "Unemployment rate, people aged 15-74, % of the labour force, seasonally adjusted. Blank where only the under-25 rate is published.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "rate_under_25",
+            "type": "number",
+            "description": "Unemployment rate, people under 25, % of the labour force of that age, seasonally adjusted. Blank where not published.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "rate_flag",
+            "type": "string",
+            "description": "Eurostat flag: p provisional, b break in series, d definition differs, u low reliability, e estimated; blank if none."
+          },
+          {
+            "name": "rate_under_25_flag",
+            "type": "string",
+            "description": "Eurostat flag: p provisional, b break in series, d definition differs, u low reliability, e estimated; blank if none."
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/unemployment.csv",
+      "name": "unemployment",
+      "title": "Monthly unemployment rate by country, total and under-25s",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "date",
+          "area_code"
+        ],
+        "fields": [
+          {
+            "name": "date",
+            "type": "yearmonth",
+            "description": "Month (YYYY-MM)."
+          },
+          {
+            "name": "area_code",
+            "type": "string",
+            "description": "Eurostat area code: ISO 3166-1 alpha-2 (EL for Greece, UK for the United Kingdom); EU27_2020 and EA21 for the EU and euro area totals."
+          },
+          {
+            "name": "area",
+            "type": "string",
+            "description": "Country, or the EU-27 or euro area (21 countries) total."
+          },
+          {
+            "name": "rate",
+            "type": "number",
+            "description": "Unemployment rate, people aged 15-74, % of the labour force, seasonally adjusted. Blank where only the under-25 rate is published.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "rate_under_25",
+            "type": "number",
+            "description": "Unemployment rate, people under 25, % of the labour force of that age, seasonally adjusted. Blank where not published.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "rate_flag",
+            "type": "string",
+            "description": "Eurostat flag: p provisional, b break in series, d definition differs, u low reliability, e estimated; blank if none."
+          },
+          {
+            "name": "rate_under_25_flag",
+            "type": "string",
+            "description": "Eurostat flag: p provisional, b break in series, d definition differs, u low reliability, e estimated; blank if none."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "selected",
+      "title": "Finland now has the EU's highest unemployment rate; Greece's fell from 28% in 2013 to under 8%",
+      "description": "Unemployment rate, % of the labour force aged 15-74, seasonally adjusted, monthly since 2000.",
+      "resources": [
+        "eu-selected"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "filter": "datum.rate != null && datum.rate !== ''"
+          },
+          {
+            "calculate": "toNumber(datum.rate)",
+            "as": "r"
+          },
+          {
+            "calculate": "toDate(datum.date + '-01')",
+            "as": "t"
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "strokeWidth": 1.8
+        },
+        "encoding": {
+          "x": {
+            "field": "t",
+            "type": "temporal",
+            "title": null,
+            "axis": {
+              "format": "%Y"
+            }
+          },
+          "y": {
+            "field": "r",
+            "type": "quantitative",
+            "title": "Unemployment rate (%)"
+          },
+          "color": {
+            "field": "area",
+            "type": "nominal",
+            "title": null,
+            "scale": {
+              "domain": [
+                "Greece",
+                "Spain",
+                "Finland",
+                "Germany",
+                "European Union (27)"
+              ],
+              "range": [
+                "#0369a1",
+                "#b45309",
+                "#7c3aed",
+                "#4b5563",
+                "#111827"
+              ]
+            },
+            "legend": {
+              "orient": "bottom",
+              "columns": 3
+            }
+          },
+          "strokeDash": {
+            "condition": {
+              "test": "datum.area_code == 'EU27_2020'",
+              "value": [
+                4,
+                3
+              ]
+            },
+            "value": [
+              1,
+              0
+            ]
+          },
+          "tooltip": [
+            {
+              "field": "area",
+              "title": "Area"
+            },
+            {
+              "field": "date",
+              "title": "Month"
+            },
+            {
+              "field": "r",
+              "title": "Unemployment rate (%)",
+              "format": ".1f"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

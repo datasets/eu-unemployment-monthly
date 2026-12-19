@@ -1,0 +1,34 @@
+Finland now has the EU's highest unemployment rate, 10.6% in October 2026, above Spain's 10.3%. Greece's has fallen from 28% in July 2013 to under 8%, and the EU's stands at 6.2%, close to its low of 5.8% in October 2024. This dataset gives Eurostat's monthly seasonally adjusted unemployment rates, for all ages and for under-25s, for the 27 EU countries, the EU and euro area, six other European countries, the US and Japan; series start between 1983 and 2000.
+
+Updated monthly, a few days after Eurostat's release at the start of each month (see Upkeep).
+
+## What stands out
+
+- **Finland overtook Spain.** Finland's rate rose to 11.0% in September 2026, its highest since at least 2000, and has been above Spain's in most months since November 2025. Spain's had been the EU's highest or second highest for most of the past 15 years.
+- **Greece's long recovery.** Greek unemployment peaked at 28.3% in July 2013 and Spain's at 26.4% in February 2013. Greece is now at 7.7%, below France (8.3%) and Sweden (8.2%).
+- **The EU near its low.** EU unemployment peaked at 11.7% in May 2013 and fell to 5.8% in October 2024; it is 6.2% now. Unemployment among under-25s is 15.9%, down from 25.5% in February 2013. Finland (26.0%) and Sweden (23.6%) have the highest youth rates.
+- **Lowest in Czechia.** Czechia (3.0%), Bulgaria (3.4%) and Poland (3.6%) have the lowest rates.
+
+## Data
+
+### data/unemployment.csv
+
+One row per area and month (14,980 rows): `date` (YYYY-MM), `area_code`, `area`, `rate` (unemployment rate, ages 15-74, % of the labour force), `rate_under_25` (under-25s) and Eurostat's flags for each (`rate_flag`, `rate_under_25_flag`: p provisional, b break in series, d definition differs, u low reliability, e estimated). All rates are seasonally adjusted. Series start in different years (Sweden, France and Italy 1983; the EU-27 and euro area 2000) and the United Kingdom stops in September 2020. Areas: the 27 EU countries, the EU-27 and euro area (21 countries), Iceland, Norway, Switzerland, the United Kingdom, Bosnia and Herzegovina, North Macedonia, Türkiye, the US and Japan.
+
+### data/eu-selected.csv
+
+The EU-27, Greece, Spain, Finland and Germany from January 2000 (1,610 rows), same columns; the chart's input.
+
+## Caveats
+
+- **Recent months get revised.** The latest months are often provisional and some countries publish later than others, so the latest month differs by country.
+
+## Source and licence
+
+Source: Eurostat, "Unemployment by sex and age - monthly data" (une_rt_m), seasonally adjusted, https://ec.europa.eu/eurostat/databrowser/view/une_rt_m/default/table, retrieved 20 December 2026. [`archive/`](https://github.com/datasets/eu-unemployment-monthly/tree/main/archive) holds the SDMX-CSV as downloaded and `sources.json` (URL, size, sha256, date).
+
+Licence: Creative Commons Attribution 4.0 under Eurostat's reuse policy (Commission Decision 2011/833/EU; https://ec.europa.eu/eurostat/web/main/help/copyright-notice). Credit: Eurostat. The data were filtered and reshaped by DataHub; Eurostat is not responsible for these changes or for interpretations of the data.
+
+## Upkeep
+
+Living: a GitHub Actions workflow (`.github/workflows/update.yml`) downloads the table on the 4th and 18th of each month and rebuilds `data/`. When the data changed and passes the data gate it is committed to main, and an issue asks an agent to update the figures quoted here. The build stops if the columns change, an area or flag is unknown, or a rate falls outside 0-100. To refresh by hand, run [`scripts/fetch.py`](https://github.com/datasets/eu-unemployment-monthly/tree/main/scripts) and then `scripts/build.py` with Python 3 (standard library only).
