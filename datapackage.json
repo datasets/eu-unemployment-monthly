@@ -1,7 +1,7 @@
 {
   "name": "eu-unemployment-monthly",
-  "title": "Monthly unemployment rate by European country, total and under-25s, since 1983 (Eurostat)",
-  "description": "Finland now has the EU's highest unemployment rate, 10.6% in October 2026, above Spain's 10.3%. Greece's has fallen from 28% in July 2013 to under 8%, and the EU's stands at 6.2%, close to its low of 5.8% in October 2024. Eurostat's monthly seasonally adjusted unemployment rates, for all ages and for under-25s, for the 27 EU countries, the EU and euro area, Iceland, Norway, Switzerland, Bosnia and Herzegovina, North Macedonia and Türkiye; series start between 1983 and 2021.",
+  "title": "Unemployment Rate by Country in Europe, Monthly since 1983",
+  "description": "Finland has the EU's highest unemployment rate, 10.6% in October 2026, above Spain's 10.3%; Greece's has fallen from 28% in 2013 to under 8%. Monthly rates for all ages and for under-25s, for the 27 EU countries and six others.",
   "keywords": [
     "eu unemployment rate",
     "unemployment by country europe",
@@ -173,7 +173,7 @@
     {
       "name": "selected",
       "title": "Finland had the EU's highest unemployment rate in October 2026; Greece's fell from 28% in 2013 to under 8%",
-      "description": "Unemployment rate, % of the labour force aged 15-74, seasonally adjusted, monthly since 2000.",
+      "description": "Unemployment rate, % of the labour force aged 15 to 74, by month since 2000, seasonally adjusted. The dashed line is the EU average.",
       "resources": [
         "eu-selected"
       ],
@@ -204,7 +204,9 @@
             "type": "temporal",
             "title": null,
             "axis": {
-              "format": "%Y"
+              "format": "%Y",
+              "tickCount": 8,
+              "grid": false
             }
           },
           "y": {
@@ -218,23 +220,23 @@
             "title": null,
             "scale": {
               "domain": [
+                "Finland",
                 "Greece",
                 "Spain",
-                "Finland",
                 "Germany",
                 "European Union (27)"
               ],
               "range": [
-                "#0369a1",
-                "#b45309",
-                "#7c3aed",
-                "#4b5563",
-                "#111827"
+                "#111827",
+                "#2563eb",
+                "#8b929d",
+                "#c3c8d0",
+                "#4b5563"
               ]
             },
             "legend": {
-              "orient": "bottom",
-              "columns": 3
+              "orient": "top",
+              "symbolType": "stroke"
             }
           },
           "strokeDash": {
