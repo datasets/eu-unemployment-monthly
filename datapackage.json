@@ -236,7 +236,9 @@
             },
             "legend": {
               "orient": "top",
-              "symbolType": "stroke"
+              "symbolType": "stroke",
+              "columns": 3,
+              "labelLimit": 330
             }
           },
           "strokeDash": {
