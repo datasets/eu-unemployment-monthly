@@ -1,4 +1,4 @@
-Finland now has the EU's highest unemployment rate, 10.6% in October 2026, above Spain's 10.3%. Greece's has fallen from 28% in July 2013 to under 8%, and the EU's stands at 6.2%, close to its low of 5.8% in October 2024. This dataset gives Eurostat's monthly seasonally adjusted unemployment rates, for all ages and for under-25s, for the 27 EU countries, the EU and euro area, Iceland, Norway, Switzerland, Bosnia and Herzegovina, North Macedonia and Türkiye; series start between 1983 and 2021.
+The EU's unemployment rate was 6.2% in October 2026, close to its low of 5.8% in October 2024. Finland has the highest rate of any EU country, over 10%, just ahead of Spain, and Czechia the lowest, 3%. Greece's has fallen from 28% in July 2013 to under 8%. This dataset gives Eurostat's monthly seasonally adjusted unemployment rates, for all ages and for under-25s, for the 27 EU countries, the EU and euro area, Iceland, Norway, Switzerland, Bosnia and Herzegovina, North Macedonia and Türkiye; series start between 1983 and 2021.
 
 Updated monthly, within about a week of Eurostat's release early in each month (see Upkeep).
 
